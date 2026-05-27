@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --solana-purple: #9945FF;
+  --solana-teal: #14F195;
+  --bg-dark: #1A1A2E;
+  --bg-darker: #0F0F1A;
+}
+
+body {
+  @apply bg-solana-darker text-white;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-solana-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-solana-purple/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-solana-purple;
+}
+
+/* 代码块样式 */
+pre {
+  @apply bg-solana-dark rounded-lg p-4 overflow-x-auto;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  @apply text-sm;
+}
+
+/* 渐变文字 */
+.gradient-text {
+  @apply bg-gradient-to-r from-solana-purple to-solana-teal bg-clip-text text-transparent;
+}
+
+/* 渐变边框 */
+.gradient-border {
+  position: relative;
+  @apply rounded-lg;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--solana-purple), var(--solana-teal));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* 文档内容样式 */
+.doc-content h1 {
+  @apply text-4xl font-bold mb-6 gradient-text;
+}
+
+.doc-content h2 {
+  @apply text-2xl font-semibold mt-8 mb-4 text-white;
+}
+
+.doc-content h3 {
+  @apply text-xl font-semibold mt-6 mb-3 text-gray-100;
+}
+
+.doc-content p {
+  @apply text-gray-300 leading-relaxed mb-4;
+}
+
+.doc-content ul, .doc-content ol {
+  @apply pl-6 mb-4 space-y-2;
+}
+
+.doc-content li {
+  @apply text-gray-300;
+}
+
+.doc-content a {
+  @apply text-solana-teal hover:underline;
+}
+
+.doc-content pre {
+  @apply bg-solana-dark rounded-lg p-4 overflow-x-auto my-4;
+}
+
+.doc-content code {
+  font-family: 'JetBrains Mono', monospace;
+  @apply text-sm text-solana-teal;
+}
+
+.doc-content table {
+  @apply w-full my-4 border-collapse;
+}
+
+.doc-content th {
+  @apply bg-solana-dark text-left p-3 border border-solana-purple/30;
+}
+
+.doc-content td {
+  @apply p-3 border border-solana-purple/20;
+}
+
+.doc-content blockquote {
+  @apply border-l-4 border-solana-purple pl-4 my-4 text-gray-400 italic;
+}
+
+.doc-content hr {
+  @apply my-8 border-solana-purple/20;
+}

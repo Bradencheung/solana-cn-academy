@@ -1,0 +1,241 @@
+# Solana 是什么？
+
+## 一句话定义
+
+Solana 是一个高性能、低费用的区块链平台，专为去中心化应用（DApp）和加密货币而设计。
+
+---
+
+## 核心特点
+
+### 🚀 极致性能
+
+| 指标 | Solana | 以太坊 |
+|------|--------|--------|
+| TPS（每秒交易数） | 65,000+ | 15-30 |
+| 出块时间 | 400ms | 12s |
+| 交易确认 | ~1秒 | 15秒-5分钟 |
+| 平均交易费 | $0.00025 | $1-50+ |
+
+### 💰 超低费用
+
+Solana 的交易费用极低，通常每笔交易只需 0.00025 SOL（约 $0.00025），这使得微交易和高频交易成为可能。
+
+### 🌐 可扩展性
+
+Solana 的架构设计可以随硬件性能提升而扩展，理论上可以支持数十万甚至百万级 TPS。
+
+---
+
+## 核心技术
+
+### 1. 历史证明（Proof of History, PoH）
+
+Solana 最独特的创新是**历史证明（PoH）**，这是一种加密时钟，可以证明事件发生的顺序和时间。
+
+```
+传统区块链：区块1 → 区块2 → 区块3（顺序由共识决定）
+Solana：时间戳嵌入交易，节点可以异步验证
+```
+
+**为什么这很重要？**
+- 不需要等待其他节点确认就可以开始处理下一个交易
+- 大大提高了吞吐量
+- 降低了延迟
+
+### 2. Tower BFT（塔式拜占庭容错）
+
+基于 PoH 的优化版 PBFT 共识机制，利用历史证明的时间戳来加速共识过程。
+
+### 3. Gulf Stream（湾流协议）
+
+无需内存池的交易转发协议，验证者可以提前执行交易，进一步降低延迟。
+
+### 4. Turbine（涡轮协议）
+
+受 BitTorrent 启发的区块传播协议，将数据分成小包通过多层网络分发，提高传输效率。
+
+### 5. Sealevel（海平面）
+
+并行交易运行时，可以在 GPU 上同时处理数千个智能合约调用。
+
+### 6. Pipelining（流水线）
+
+将交易处理流程分为多个阶段，不同阶段可以并行工作，最大化硬件利用率。
+
+### 7. Cloudbreak（云破）
+
+水平扩展的账户数据库，可以高效地并发读写账户数据。
+
+### 8. Archivers（归档器）
+
+分布式账本存储，验证者可以将历史数据卸载到归档节点，节省存储空间。
+
+---
+
+## 账户模型
+
+Solana 使用**账户模型**来存储数据，与以太坊的智能合约存储模型不同。
+
+### 账户结构
+
+```rust
+pub struct Account {
+    pub lamports: u64,      // 余额（1 SOL = 1,000,000,000 lamports）
+    pub data: Vec<u8>,      // 存储的数据
+    pub owner: Pubkey,      // 所属程序
+    pub executable: bool,   // 是否可执行（程序账户）
+    pub rent_epoch: u64,    // 租金周期
+}
+```
+
+### 关键概念
+
+1. **所有程序都是账户**：智能合约也是账户，只是 `executable = true`
+2. **数据存储在账户中**：程序的数据存储在独立的账户中，由程序拥有
+3. **租金机制**：账户需要支付租金来维持存储，余额足够可免租金
+
+---
+
+## 开发语言
+
+### Rust
+
+Solana 的原生开发语言，性能最好，控制最精细。
+
+```rust
+use solana_program::{
+    account_info::AccountInfo,
+    entrypoint,
+    entrypoint::ProgramResult,
+    msg,
+    pubkey::Pubkey,
+};
+
+entrypoint!(process_instruction);
+
+pub fn process_instruction(
+    _program_id: &Pubkey,
+    _accounts: &[AccountInfo],
+    _instruction_data: &[u8],
+) -> ProgramResult {
+    msg!("Hello, Solana!");
+    Ok(())
+}
+```
+
+### Anchor
+
+基于 Rust 的框架，大大简化了 Solana 开发。
+
+```rust
+use anchor_lang::prelude::*;
+
+#[program]
+pub mod hello_solana {
+    use super::*;
+
+    pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
+        msg!("Hello, Solana!");
+        Ok(())
+    }
+}
+
+#[derive(Accounts)]
+pub struct Initialize {}
+```
+
+---
+
+## Solana vs 其他区块链
+
+| 特性 | Solana | 以太坊 | BSC | Polygon |
+|------|--------|--------|-----|---------|
+| TPS | 65,000+ | 15-30 | 100+ | 7,000+ |
+| 出块时间 | 400ms | 12s | 3s | 2s |
+| 交易费 | $0.00025 | $1-50+ | $0.1-1 | $0.01-0.1 |
+| 共识 | PoH + PoS | PoS | PoSA | PoS |
+| 智能合约语言 | Rust, C, C++ | Solidity, Vyper | Solidity | Solidity |
+
+---
+
+## 生态系统
+
+### DeFi
+
+- **Jupiter**：最大的 DEX 聚合器
+- **Raydium**：AMM 和流动性池
+- **Marinade**：质押协议
+- **Kamino**：借贷协议
+
+### NFT
+
+- **Magic Eden**：最大的 Solana NFT 市场
+- **Metaplex**：NFT 协议标准
+- **Tensor**：NFT 交易市场
+
+### 基础设施
+
+- **Phantom**：最流行的 Solana 钱包
+- **Solana FM**：区块浏览器
+- **Helius**：开发者 API 服务
+
+---
+
+## 学习路线图
+
+```
+入门阶段（1-2周）
+├─ 理解 Solana 核心概念
+├─ 安装开发环境
+├─ 部署第一个程序
+└─ 理解账户模型
+
+进阶阶段（2-4周）
+├─ 学习 Anchor 框架
+├─ 处理复杂账户结构
+├─ 实现代币转账
+└─ 开发简单 DApp
+
+高级阶段（1-2月）
+├─ SPL Token 开发
+├─ NFT 创建和管理
+├─ DeFi 协议开发
+└─ CPI 和 PDA 进阶
+```
+
+---
+
+## 下一步
+
+1. [安装开发环境](/docs/getting-started/installation)
+2. [第一个 Solana 程序](/docs/getting-started/first-program)
+3. [账户模型详解](/docs/getting-started/accounts-model)
+
+---
+
+## 常见问题
+
+### Q: Solana 安全吗？
+
+A: Solana 已经运行超过 3 年，处理了数十亿笔交易，总锁仓量（TVL）超过 $10 亿。虽然曾发生过网络拥堵和宕机事件，但团队一直在改进网络稳定性。
+
+### Q: Solana 为什么要用 Rust？
+
+A: Rust 提供了内存安全和高性能，非常适合区块链开发。Solana 的 Sealevel 运行时可以并行处理交易，Rust 的所有权模型与这种并行处理天然契合。
+
+### Q: 我需要学 Rust 吗？
+
+A: 如果使用 Anchor 框架，你只需要了解基础的 Rust 语法。Anchor 大大简化了开发，很多概念与 Solidity 类似。
+
+### Q: Solana 和以太坊哪个更好？
+
+A: 它们各有优势：
+- **Solana**：高性能、低费用、适合高频交易和游戏
+- **以太坊**：生态成熟、安全性高、适合大额交易和重要合约
+
+选择哪个取决于你的具体需求。
+
+---
+
+*最后更新：2024 年*
